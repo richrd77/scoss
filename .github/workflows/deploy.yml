@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -26,6 +27,9 @@ jobs:
 
       - name: Copy Html
         run: cp -a dist/scoss/browser/index.html dist/scoss/browser/404.html
+
+      - name: Write CNAME file
+        run: "scoss.services" > CNAME
 
       - name: Deploy
         if: success()
