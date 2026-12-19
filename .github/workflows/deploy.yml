@@ -28,7 +28,7 @@ jobs:
         run: cp -a dist/index.html dist/404.html
 
       - name: Create CNAME file
-        run: echo "www.scossservices.com" > dist/CNAME
+        run: echo "scoss.services" > dist/CNAME
         
       - name: Deploy
         if: success()
